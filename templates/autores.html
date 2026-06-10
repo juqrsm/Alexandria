@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autores - Alexandria</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@400;600;700&display=swap" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Barra lateral -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="/">DASHBOARD</a></li>
+                    <br>
+                    <li><a href="{{ url_for('listar_pedidos') }}">PEDIDOS</a></li>
+                    <br>
+                    <li><a href="{{ url_for('listar_acervo') }}">ACERVO</a></li>
+                    <br>
+                    <li class="active"><a href="{{ url_for('listar_autores') }}">AUTORES</a></li>
+                    <br>
+                    <li><a href="{{ url_for('listar_clientes') }}">CLIENTES</a></li>
+                    <br>
+                    <li><a href="{{ url_for('listar_usuarios') }}">USUARIOS</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <header class="topbar">
+    
+                <div>
+                    <h1 class="brand-name"> Alexandria</h1>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    
+                    <div style="text-align: right;">
+                        <span class="user-status">Usuário Ativo</span>
+                        <strong style="color: #ffffff; font-size: 15px;">{{ session['usuario_logado'] }}</strong>
+                    </div>
+
+                    <div class="icon">
+                        {{ session['usuario_logado'][0] | upper }}
+                    </div>
+
+                    <div style="width: 1px; height: 25px; background: #eee;"></div>
+
+                    <a href="{{ url_for('logout') }}" class="signout" onmouseover="this.style.background='#fdf2f2'" onmouseout="this.style.background='transparent'">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </a>
+
+                </div>
+            </header>
+
+        <div class="dashboard-content">
+            <h1>Gerenciamento de Autores</h1>
+
+            <section style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+                <h3><i class="fas fa-feather-alt"></i> Cadastrar Novo Autor</h3>
+                <form action="{{ url_for('adicionar_autor') }}" method="POST" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" name="nome" placeholder="Nome do Autor" required style="padding: 8px; flex: 2; min-width: 200px;">
+                    <input type="text" name="telefone" placeholder="Telefone" style="padding: 8px; flex: 1; min-width: 120px;">
+                    <input type="email" name="email" placeholder="E-mail" style="padding: 8px; flex: 1; min-width: 180px;">
+                    <button type="submit" class="final-buttom">Salvar</button>
+                </form>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-book-reader"></i> Autores Cadastrados</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr class="table">
+                            <th class="text-table">ID</th>
+                            <th class="text-table">Nome</th>
+                            <th class="text-table">Telefone</th>
+                            <th class="text-table">E-mail</th>
+                            <th class="text-table" style="text-align: center;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for autor in autores %}
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ autor['id_autor'] }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ autor['nome_contato'] }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ autor['telefone'] }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ autor['email'] }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+                                
+                                <form action="{{ url_for('excluir_autor', id_autor=autor['id_autor']) }}" method="POST" onsubmit="return confirm('Deseja mesmo excluir este autor?');" style="display: inline;">
+                                    <button type="submit" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                                        <i class="fas fa-trash-alt"></i> Excluir
+                                    </button>
+                                </form>
+                                
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

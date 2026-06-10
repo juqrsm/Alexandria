@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Alexandria</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@400;600;700&display=swap" />
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Barra lateral -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="/">DASHBOARD</a></li>
+                    <br>
+                    <li><a href="{{ url_for('listar_pedidos') }}">PEDIDOS</a></li>
+                    <br>
+                    <li><a href="{{ url_for('listar_acervo') }}">ACERVO</a></li>
+                    <br>
+                    <li><a href="{{ url_for('listar_autores') }}">AUTORES</a></li>
+                    <br>
+                    <li><a href="{{ url_for('listar_clientes') }}">CLIENTES</a></li>
+                    <br>
+                    <li><a href="{{ url_for('listar_usuarios') }}">USUARIOS</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+    
+                <div>
+                    <h1 class="brand-name"> Alexandria</h1>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    
+                    <div style="text-align: right;">
+                        <span class="user-status">Usuário Ativo</span>
+                        <strong style="color: #ffffff; font-size: 15px;">{{ session['usuario_logado'] }}</strong>
+                    </div>
+
+                    <div class="icon">
+                        {{ session['usuario_logado'][0] | upper }}
+                    </div>
+
+                    <div style="width: 1px; height: 25px; background: #eee;"></div>
+
+                    <a href="{{ url_for('logout') }}" class="signout" onmouseover="this.style.background='#fdf2f2'" onmouseout="this.style.background='transparent'">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </a>
+
+                </div>
+            </header>
+
+            <section style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
+                
+                <div class="main-state">
+                    <span class="title-state">Faturamento Total</span>
+                    <h2 class="state">R$ {{ "%.2f"|format(faturamento) }}</h2>
+                </div>
+
+                <div class="main-state">
+                    <span class="title-state">Livros em Estoque</span>
+                    <h2 class="state">{{ total_estoque }} un</h2>
+                </div>
+
+                <div class="main-state">
+                    <span class="title-state">Clientes Ativos</span>
+                    <h2 class="state">{{ total_clientes }}</h2>
+                </div>
+
+            </section>
+
+            <section style="display: flex; gap: 20px; margin-bottom: 40px; flex-wrap: wrap;">
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; flex: 2; min-width: 350px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <h3 style="margin-top: 0; color: #34495e;"><i class="fas fa-chart-line"></i> Desempenho de Vendas (R$)</h3>
+                    <canvas id="graficoVendas" style="max-height: 300px;"></canvas>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 8px; flex: 1; min-width: 280px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <h3 style="margin-top: 0; color: #34495e;"><i class="fas fa-chart-pie"></i> Livros por Gênero</h3>
+                    <canvas id="graficoGeneros" style="max-height: 300px;"></canvas>
+                </div>
+
+        </main>
+
+        <div id="dados-dashboard" 
+            data-vendas-labels='{{ labels_vendas|safe }}'
+            data-vendas-valores='{{ valores_vendas|safe }}'
+            data-generos-labels='{{ labels_generos|safe }}'
+            data-generos-valores='{{ valores_generos|safe }}'
+            style="display: none;">
+        </div>
+
+        <script>
+            // 1. Buscando os dados dos atributos do HTML de forma nativa e segura
+            const containerDados = document.getElementById('dados-dashboard');
+            
+            const labelsVendas = JSON.parse(containerDados.getAttribute('data-vendas-labels'));
+            const valoresVendas = JSON.parse(containerDados.getAttribute('data-vendas-valores'));
+            
+            const labelsGeneros = JSON.parse(containerDados.getAttribute('data-generos-labels'));
+            const valoresGeneros = JSON.parse(containerDados.getAttribute('data-generos-valores'));
+
+            // 2. CONFIGURAÇÃO DO GRÁFICO DE LINHAS (VENDAS)
+            const ctxVendas = document.getElementById('graficoVendas').getContext('2d');
+            new Chart(ctxVendas, {
+                type: 'line',
+                data: {
+                    labels: labelsVendas,
+                    datasets: [{
+                        label: 'Faturamento por Dia',
+                        data: valoresVendas,
+                        borderColor: '#2ecc71',
+                        backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: { responsive: true }
+            });
+
+            // 3. CONFIGURAÇÃO DO GRÁFICO DE PIZZA (GÊNEROS)
+            const ctxGeneros = document.getElementById('graficoGeneros').getContext('2d');
+            new Chart(ctxGeneros, {
+                type: 'pie',
+                data: {
+                    labels: labelsGeneros,
+                    datasets: [{
+                        data: valoresGeneros,
+                        backgroundColor: ['#3498db', '#9b59b6', '#e67e22', '#f1c40f', '#e74c3c', '#1abc9c']
+                    }]
+                },
+                options: { responsive: true }
+            });
+        </script>
+    </div>
+</body>
+</html>

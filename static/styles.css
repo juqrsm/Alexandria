@@ -1,0 +1,378 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* =================================================================== */
+/* LOGIN
+/* =================================================================== */
+
+.body-login {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('https://bybeauty.my.canva.site/alexandria/_assets/media/6665cf04c52c30aca11d37aae3e4e6bc.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.login-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.login-card {
+    display: flex;
+    background: #000;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    min-height: 500px;
+}
+
+/* LADO ESQUERDO LOGIN */
+.card-left {
+    flex: 1;
+    padding: 40px;
+    background: #000000;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-name {
+    font-family: 'Dancing Script', cursive;
+    color: #3A8C56;
+    font-size: 28px;
+}
+
+.brand-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 20px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.brand-nav a.active {
+    opacity: 1;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 4px;
+}
+
+/* LADO DIREITO LOGIN */
+.card-right {
+    flex: 1;
+    background: #ffffff;
+    padding: 60px 50px;
+    border-radius: 50px;
+    margin: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-right h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #000;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    color: #666;
+    font-size: 14px;
+}
+
+.input-group .toggle-password {
+    left: auto;
+    right: 15px;
+    cursor: pointer;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    background: #e8e8e8;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+}
+
+.btn-primary {
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: #333;
+}
+
+.divider {
+    text-align: center;
+    position: relative;
+    margin: 10px 0;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #ddd;
+    z-index: 1;
+}
+
+.divider span {
+    background: #ffffff;
+    padding: 0 10px;
+    position: relative;
+    z-index: 2;
+    color: #999;
+    font-size: 12px;
+}
+
+.btn-secondary {
+    background: #e8e8e8;
+    color: #000000;
+    border: none;
+    padding: 15px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #d8d8d8;
+}
+
+/* =================================================================== */
+/* DASHBOARD 
+/* =================================================================== */
+:root {
+    --sidebar-brown: #734c36;
+    --sidebar-dark: #402617;
+    --card-gray: #b5b5b5;
+    --text-white: #ffffff;
+    --text-dark: #141719;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fff;
+    color: #000;
+    height: 100vh;
+    overflow: hidden;
+    overflow-y: auto;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+
+/* barra de navegação lateral */
+.sidebar {
+    width: 200px;
+    background-color: #734c36;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    min-height: 100vh;
+    height: auto;
+    flex-shrink: 0
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding-top: 35px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    padding: 5px 20px;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.active {
+    background-color: #402617;
+    padding: 15px 0px;
+}
+
+/* Header superior */
+.topbar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 30px; 
+    background: #734c36; 
+    padding: 15px 25px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.user-status {
+    display: block; 
+    color: #000; 
+    font-size: 12px; 
+    text-transform: uppercase; 
+    font-weight: bold; 
+    letter-spacing: 0.5px;
+}
+
+.icon {
+    background: #34495e; 
+    color: #fff; 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 18px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.signout {
+    color: #e74c3c; 
+    text-decoration: none; 
+    font-size: 14px; 
+    font-weight: bold; 
+    padding: 8px 12px; 
+    border-radius: 4px; 
+    transition: 0.2s; 
+    display: flex; 
+    align-items: center; 
+    gap: 5px;
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 20px;
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto
+}
+
+.dashboard-content {
+    padding: 30px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.state {
+    margin: 10px 0 0 0; 
+    color: #567348;
+}
+
+.main-state {
+    background: #fff; 
+    padding: 20px; 
+    border-radius: 8px; 
+    flex: 1; 
+    min-width: 250px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    border-left: 5px solid #567348;
+}
+
+.title-state {
+    color: #402617; 
+    font-size: 14px; 
+    text-transform: uppercase; 
+    font-weight: bold;
+}
+
+/* =================================================================== */
+/* TABELAS DO BANCO DE DADOS
+/* =================================================================== */
+
+.final-buttom {
+    background: #28a745; 
+    color: white; 
+    border: none; 
+    padding: 8px 15px; 
+    border-radius: 4px; 
+    cursor: pointer;
+}
+
+.table {
+    background: #567348; 
+    color: #fff; 
+    text-align: left;
+}
+
+.text-table {
+    padding: 10px; 
+    border: 1px solid #ddd;
+}
+
+/* =================================================================== */
+/* Responsividade */
+@media (max-width: 768px) {
+    .login-card {
+        flex-direction: column;
+    }
+    .card-left {
+        display: none;
+    }
+}

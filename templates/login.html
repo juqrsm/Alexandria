@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Alexandria</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" /> 
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body class="body-login">
+    <div class="background-overlay"></div>
+    <main class="login-container">
+      <div class="login-card">
+        
+        <!-- Lado Esquerdo: Branding -->
+        <div class="card-left">
+          <div class="brand-header">
+            <span class="brand-name">Alexandria</span>
+            <nav class="brand-nav">
+              <a href="login.html" class="active">ENTRAR</a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Lado Direito: Formulário -->
+        <div class="card-right">
+          <h1>Entrar</h1>
+
+          {% if erro %}
+          <div
+            class="alert-error"
+            style="
+              color: #ff4d4d;
+              background-color: rgba(255, 77, 77, 0.1);
+              padding: 10px;
+              border-radius: 5px;
+              margin-bottom: 15px;
+              text-align: center;
+              font-size: 0.9rem;
+            "
+          >
+            <i class="fas fa-exclamation-circle"></i> {{ erro }}
+          </div>
+          {% endif %}
+
+          <form class="login-form" action="/login" method="POST">
+            <div class="input-group">
+              <i class="fas fa-user"></i>
+              <input type="text" name="login" placeholder="Login" required />
+            </div>
+
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                name="senha"
+                placeholder="Senha"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-primary">Entrar</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
